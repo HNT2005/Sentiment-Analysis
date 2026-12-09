@@ -1,15 +1,2 @@
-# Python
 __pycache__/
 *.pyc
-.vscode/
-
-# Mô hình đã train
-models/*.joblib
-
-# Dữ liệu (không công khai); giữ lại sample_data.csv để chạy test
-data/du_lieu_*.csv
-data/tap_test_*.csv
-data/nhan_TV*.csv
-
-# Báo cáo sinh ra khi chạy
-reports/loi_du_doan.csv
