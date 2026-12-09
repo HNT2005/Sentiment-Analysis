@@ -6,24 +6,33 @@ kèm demo Streamlit. Dữ liệu lấy từ đánh giá Google Play (Shopee, Laz
 ## Cấu trúc thư mục
 
 ```
-├── app.py                  demo Streamlit
-├── requirements.txt
-├── pytest.ini
-├── src/                    phần lõi của mô hình
-│   ├── config.py           đường dẫn dùng chung
-│   ├── preprocess.py       tiền xử lý: teencode, tiếng lóng, emoji, phủ định
-│   ├── train_baseline.py   huấn luyện và đánh giá mô hình
-│   ├── cross_validate.py   kiểm định chéo 5 phần với nhãn tay
-│   └── analyze.py          dự đoán + cảnh báo độ tin cậy + gợi ý mỉa mai
-├── scripts/                các bước chuẩn bị dữ liệu
-│   ├── collect_playstore.py  lấy đánh giá, đổi số sao thành nhãn
-│   ├── make_test_set.py      tách tập test cho 3 thành viên gán nhãn tay
-│   ├── merge_labels.py       ghép nhãn tay thành tap_test_chuan.csv
-│   └── merge_train.py        gộp dữ liệu thêm vào tập train
-├── data/                   file CSV (không đưa lên git, trừ sample_data.csv)
-├── models/                 model_baseline.joblib
-├── reports/                loi_du_doan.csv (các câu đoán sai)
-└── tests/                  pytest
+Sentiment-Analysis/
+├── src/                        # Mã nguồn chính của hệ thống
+│   ├── preprocess.py           # Tiền xử lý văn bản, chuẩn hóa từ điển (teencode, phủ định, emoji)
+│   ├── train_baseline.py       # Huấn luyện mô hình phân loại và lưu trọng số
+│   ├── tune_threshold.py       # Tinh chỉnh ngưỡng (multiplier k) tối ưu Macro-F1 cho lớp Trung bình
+│   ├── analyze.py              # Phân tích lỗi dự đoán và xuất thống kê đánh giá
+│   └── app.py                  # Ứng dụng giao diện kiểm thử dự đoán cảm xúc trực tiếp
+├── scripts/                    # Các script xử lý dữ liệu và hỗ trợ gán nhãn
+│   ├── collect_playstore.py    # Thu thập bình luận người dùng từ Google Play Store
+│   ├── merge_labels.py         # Tổng hợp kết quả gán nhãn chéo từ các thành viên
+│   ├── make_test_set.py        # Tạo tập kiểm thử chuẩn từ dữ liệu gốc
+│   ├── make_train_labeling.py  # Chuẩn bị dữ liệu phục vụ gán nhãn tập huấn luyện
+│   └── apply_train_labels.py   # Áp dụng nhãn đã chuẩn hóa tạo dữ liệu huấn luyện sạch
+├── data/                       # Dữ liệu thô, dữ liệu gán nhãn và các tập train/test
+│   ├── du_lieu_playstore.csv   # Dữ liệu thô thu thập từ Google Play Store
+│   ├── du_lieu_train_sach.csv  # Tập dữ liệu huấn luyện đã làm sạch và chuẩn hóa nhãn
+│   └── tap_test_chuan.csv      # Tập dữ liệu kiểm thử chuẩn
+├── models/                     # Thư mục lưu trữ mô hình đã huấn luyện
+│   └── model_baseline.joblib   # Trọng số mô hình đã huấn luyện
+├── reports/                    # Báo cáo kết quả phân tích lỗi và đánh giá mô hình
+│   └── loi_du_doan.csv         # Danh sách các mẫu bị mô hình dự đoán nhầm
+└── tests/                      # Bộ kiểm thử đơn vị (Unit tests) cho toàn bộ pipeline
+    ├── test_preprocess.py
+    ├── test_baseline.py
+    ├── test_merge_train_cli.py
+    ├── test_train_labeling.py
+    └── test_tune_threshold.py
 ```
 
 ## Cài đặt
