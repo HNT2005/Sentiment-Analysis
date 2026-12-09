@@ -1,4 +1,9 @@
-"""Baseline: TF-IDF + Logistic Regression, 3 nhãn Tệ / Trung bình / Tốt."""
+"""Baseline: TF-IDF + Logistic Regression, 3 nhãn Tệ / Trung bình / Tốt.
+
+Chạy:  python -m src.train_baseline du_lieu_train_moi.csv tap_test_chuan.csv
+       (tên file ngắn được hiểu là file trong thư mục data/)
+Lưu:   models/model_baseline.joblib và reports/loi_du_doan.csv
+"""
 import sys
 
 import joblib
@@ -9,13 +14,14 @@ from sklearn.metrics import classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-from preprocess import clean_text
+from src.config import ERRORS_PATH, MODEL_PATH, MODELS_DIR, REPORTS_DIR, resolve_data
+from src.preprocess import clean_text
 
 LABELS = ["Tệ", "Trung bình", "Tốt"]
 
 
 def load_data(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path, encoding="utf-8").dropna(subset=["comment", "label"])
+    df = pd.read_csv(resolve_data(path), encoding="utf-8").dropna(subset=["comment", "label"])
     df["label"] = df["label"].str.strip()
     bad = set(df["label"]) - set(LABELS)
     if bad:
@@ -77,12 +83,14 @@ if __name__ == "__main__":
     if len(sys.argv) > 2:  # python train_baseline.py du_lieu_train.csv tap_test_chuan.csv
         model = train_on(data_path)
         _, wrong = evaluate_on(model, sys.argv[2])
-        wrong.to_csv("loi_du_doan.csv", index=False, encoding="utf-8-sig")
-        print(f"\nĐã lưu {len(wrong)} câu đoán sai vào loi_du_doan.csv")
+        REPORTS_DIR.mkdir(exist_ok=True)
+        wrong.to_csv(ERRORS_PATH, index=False, encoding="utf-8-sig")
+        print(f"\nĐã lưu {len(wrong)} câu đoán sai vào reports/{ERRORS_PATH.name}")
     else:
         model, _ = train_and_evaluate(data_path)
-    joblib.dump(model, "model_baseline.joblib")
-    print("Đã lưu model_baseline.joblib")
+    MODELS_DIR.mkdir(exist_ok=True)
+    joblib.dump(model, MODEL_PATH)
+    print(f"Đã lưu models/{MODEL_PATH.name}")
     while True:
         line = input("\nNhập bình luận (Enter để thoát): ")
         if not line:

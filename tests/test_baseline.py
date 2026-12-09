@@ -1,5 +1,5 @@
 import pytest
-from train_baseline import load_data, train_and_evaluate, predict
+from src.train_baseline import load_data, train_and_evaluate, predict
 
 
 def test_load_data_rejects_unknown_label(tmp_path):
@@ -28,7 +28,7 @@ def test_predict_obvious_sentences():
 
 
 def test_evaluate_on_external_test_set(tmp_path):
-    from train_baseline import train_on, evaluate_on
+    from src.train_baseline import train_on, evaluate_on
     model = train_on("sample_data.csv")
     f = tmp_path / "test.csv"
     f.write_text(

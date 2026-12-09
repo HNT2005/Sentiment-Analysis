@@ -1,5 +1,5 @@
 import pandas as pd
-from collect_playstore import star_to_label, build_dataframe, save_csv
+from scripts.collect_playstore import star_to_label, build_dataframe, save_csv
 
 
 def test_star_to_label():

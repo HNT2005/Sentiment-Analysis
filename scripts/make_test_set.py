@@ -1,7 +1,7 @@
 """Tách tập test (để 3 thành viên gán nhãn tay) ra khỏi dữ liệu train.
 
-Chạy:  python make_test_set.py du_lieu_playstore.csv
-Tạo ra:
+Chạy:  python -m scripts.make_test_set du_lieu_playstore.csv
+Tạo ra (trong thư mục data/):
   nhan_TV1.csv, nhan_TV2.csv, nhan_TV3.csv  -> mỗi người điền cột nhan_chuan
   tap_test_goc.csv                         -> bản gốc kèm nhãn theo số sao (giữ lại, đừng gửi ai)
   du_lieu_train.csv                        -> phần còn lại, dùng để train
@@ -10,6 +10,8 @@ import sys
 
 import numpy as np
 import pandas as pd
+
+from src.config import DATA_DIR, resolve_data
 
 LABELS = ["Tệ", "Trung bình", "Tốt"]
 
@@ -35,12 +37,12 @@ def assign_to_members(test: pd.DataFrame, n_members: int = 3):
 
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "du_lieu_playstore.csv"
-    df = pd.read_csv(src, encoding="utf-8-sig")
+    df = pd.read_csv(resolve_data(src), encoding="utf-8-sig")
     test, train = split_test_train(df)
     for i, part in enumerate(assign_to_members(test, 3), start=1):
-        part.to_csv(f"nhan_TV{i}.csv", index=False, encoding="utf-8-sig")
-    test.to_csv("tap_test_goc.csv", index=False, encoding="utf-8-sig")
-    train.to_csv("du_lieu_train.csv", index=False, encoding="utf-8-sig")
+        part.to_csv(DATA_DIR / f"nhan_TV{i}.csv", index=False, encoding="utf-8-sig")
+    test.to_csv(DATA_DIR / "tap_test_goc.csv", index=False, encoding="utf-8-sig")
+    train.to_csv(DATA_DIR / "du_lieu_train.csv", index=False, encoding="utf-8-sig")
     print(f"Tập test: {len(test)} câu\n{test['nhan_sao'].value_counts()}")
     print(f"Tập train: {len(train)} câu")
     print("Đã tạo nhan_TV1.csv, nhan_TV2.csv, nhan_TV3.csv để gán nhãn.")

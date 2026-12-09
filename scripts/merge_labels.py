@@ -1,10 +1,12 @@
 """Ghép nhãn tay của 3 thành viên thành tập test chuẩn.
 
-Chạy:  python merge_labels.py
-Đọc nhan_TV1.csv, nhan_TV2.csv, nhan_TV3.csv và tap_test_goc.csv,
+Chạy:  python -m scripts.merge_labels
+Đọc (trong data/) nhan_TV1.csv, nhan_TV2.csv, nhan_TV3.csv và tap_test_goc.csv,
 tạo tap_test_chuan.csv (cột: comment, label, nhan_sao).
 """
 import pandas as pd
+
+from src.config import DATA_DIR
 
 LABELS = ["Tệ", "Trung bình", "Tốt"]
 
@@ -24,10 +26,10 @@ def merge_labels(master: pd.DataFrame, filled_parts):
 
 
 def main():
-    master = pd.read_csv("tap_test_goc.csv", encoding="utf-8-sig")
-    parts = [pd.read_csv(f"nhan_TV{i}.csv", encoding="utf-8-sig") for i in (1, 2, 3)]
+    master = pd.read_csv(DATA_DIR / "tap_test_goc.csv", encoding="utf-8-sig")
+    parts = [pd.read_csv(DATA_DIR / f"nhan_TV{i}.csv", encoding="utf-8-sig") for i in (1, 2, 3)]
     out, agreement = merge_labels(master, parts)
-    out.to_csv("tap_test_chuan.csv", index=False, encoding="utf-8-sig")
+    out.to_csv(DATA_DIR / "tap_test_chuan.csv", index=False, encoding="utf-8-sig")
     print(f"Đã lưu {len(out)} dòng vào tap_test_chuan.csv")
     print(f"Nhãn tay trùng nhãn theo số sao: {agreement:.1%}")
     print(out["label"].value_counts())

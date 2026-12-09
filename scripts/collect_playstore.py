@@ -1,13 +1,16 @@
 """Lấy đánh giá tiếng Việt từ Google Play, đổi số sao thành nhãn.
 
-Chạy:  python collect_playstore.py
-       python collect_playstore.py --per-star 150 --out du_lieu_playstore.csv
+Chạy:  python -m scripts.collect_playstore
+       python -m scripts.collect_playstore --per-star 150 --out data/du_lieu_playstore.csv
 Chỉ lưu nội dung và nhãn, KHÔNG lưu tên người dùng.
 """
 import argparse
 import time
+from pathlib import Path
 
 import pandas as pd
+
+from src.config import DATA_DIR
 
 # Mở trang app trên Google Play, id nằm sau "id=" trong đường dẫn
 DEFAULT_APPS = ["com.shopee.vn", "com.lazada.android", "vn.tiki.app.tikiandroid"]
@@ -35,6 +38,7 @@ def build_dataframe(raw_reviews) -> pd.DataFrame:
 
 def save_csv(df: pd.DataFrame, path: str) -> None:
     # utf-8-sig để Excel mở không lỗi font tiếng Việt
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False, encoding="utf-8-sig")
 
 
@@ -55,7 +59,7 @@ def main():
     parser.add_argument("--apps", nargs="+", default=DEFAULT_APPS)
     parser.add_argument("--per-star", type=int, default=100,
                         help="số đánh giá lấy cho mỗi mức sao, mỗi app")
-    parser.add_argument("--out", default="du_lieu_playstore.csv")
+    parser.add_argument("--out", default=str(DATA_DIR / "du_lieu_playstore.csv"))
     args = parser.parse_args()
 
     raw = []

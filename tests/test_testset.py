@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
-from make_test_set import split_test_train, assign_to_members
-from merge_labels import merge_labels
+from scripts.make_test_set import split_test_train, assign_to_members
+from scripts.merge_labels import merge_labels
 
 
 def make_df():
